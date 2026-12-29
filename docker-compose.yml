@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-bookworm
+    image: pgvector/pgvector:0.8.1-pg16-bookworm
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-complaint_ticketing}
       POSTGRES_USER: ${POSTGRES_USER:-complaint_ticketing}
