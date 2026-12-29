@@ -1,4 +1,7 @@
 spring:
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
   application:
     name: complaint-ticketing
   threads:
@@ -47,6 +50,20 @@ spring:
 
 server:
   shutdown: graceful
+
+logging:
+  pattern:
+    level: "%5p traceId=%X{traceId:-}"
+
+complaint:
+  security:
+    issuer: ${JWT_ISSUER:complaint-ticketing}
+    audience: ${JWT_AUDIENCE:complaint-ticketing-api}
+    signing-key: ${JWT_SIGNING_KEY:}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+    secure-refresh-cookie: ${SECURE_REFRESH_COOKIE:false}
+    login-failure-limit: ${LOGIN_FAILURE_LIMIT:5}
+    login-lock-duration: ${LOGIN_LOCK_DURATION:15m}
 
 management:
   endpoints:
